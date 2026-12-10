@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parasar Neupane</title>
+
+  <!-- A free font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== COLORS =====
+       Change these once and the whole site changes. */
+    :root {
+      --accent: #0891b2;
+      --blue: #0b3d91;
+      --dark: #0a1630;
+      --ink: #1c1c28;
+      --light: #f7f5f2;
+      --white: #ffffff;
+    }
+
+    /* ===== WHOLE PAGE ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--light);
+      line-height: 1.6;
+    }
+
+    /* Keeps content from getting too wide and centers it */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== NAVIGATION BAR ===== */
+    nav {
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== HERO (the big top section) ===== */
+    .hero {
+      /* a gradient smoothly blends from one color to another */
+      background: linear-gradient(135deg, var(--dark), var(--blue));
+      color: var(--white);
+      padding: 70px 0;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin: 0 0 24px;
+    }
+
+    /* The circle with initials (replace with your photo later) */
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 6px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      font-weight: 800;
+    }
+
+    /* ===== BUTTONS ===== */
+    .button {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--dark);
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .button:hover {
+      background-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 60px 0;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: var(--blue);
+      margin-top: 0;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background-color: var(--white);
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    /* ===== PROJECT CARDS ===== */
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+      flex: 1;
+      min-width: 260px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .tag {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Highlighted project with buttons */
+    .card.featured {
+      border-top: 5px solid var(--accent);
+      flex-basis: 100%;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .card-link {
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card-link.secondary {
+      background-color: var(--white);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+
+    .card-link:hover {
+      background-color: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background-color: var(--dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact p a { color: #67e8f9; }
+    .contact h2 {
+      color: var(--white);
+    }
+
+    .contact .button {
+      color: var(--blue);
+      margin: 6px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--ink);
+      color: #bbb;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    /* ===== PHONE SCREENS ===== */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="container">
+      <div class="logo">Parasar.</div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Hi, I'm Parasar Neupane</h1>
+        <p>IT graduate specializing in Artificial Intelligence &amp; Machine Learning, based in Bhaktapur, Nepal.</p>
+        <a href="#projects" class="button">See my work</a>
+      </div>
+      <div class="avatar">PN</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          I'm an <strong>Information Technology</strong> graduate from
+          Presidential Graduate School (Westcliff University) in Kathmandu, Nepal,
+          specializing in <strong>Artificial Intelligence &amp; Machine Learning</strong>.
+        </p>
+        <p>
+          Through two internships I gained hands-on experience in <strong>data entry,
+          database management, Excel reporting and IT support</strong>. I also build my own
+          AI projects with Python and modern AI tools, and I'm steadily strengthening my
+          programming and machine learning skills. I'm interested in using AI to solve
+          real, everyday problems in Nepal.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <div class="projects">
+          <div class="card">
+            <h3>Database &amp; IT Support Intern</h3>
+            <p class="tag">G.G. Suppliers, Kathmandu · Jan 2026 – Mar 2026</p>
+            <p>Maintained product, stock and sales records in Excel, prepared sales reports to support stock and pricing decisions, and helped staff solve computer and software problems.</p>
+          </div>
+          <div class="card">
+            <h3>Database &amp; IT Support Intern</h3>
+            <p class="tag">Pawan Associates, Bhaktapur · Jun 2025 – Aug 2025</p>
+            <p>Entered, updated and organized client and company records, prepared reports and spreadsheets for daily operations, and provided IT support to staff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills">
+          <span class="skill">MS Excel</span>
+          <span class="skill">Data Entry</span>
+          <span class="skill">Database Management</span>
+          <span class="skill">Report Preparation</span>
+          <span class="skill">IT Support</span>
+          <span class="skill">Python (basics)</span>
+          <span class="skill">pandas &amp; scikit-learn (basics)</span>
+          <span class="skill">Streamlit</span>
+          <span class="skill">Gemini API</span>
+          <span class="skill">Git &amp; GitHub</span>
+          <span class="skill">HTML &amp; CSS</span>
+          <span class="skill">AI-Assisted Development</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="projects">
+
+          <div class="card featured">
+            <h3>🛕 Bhaktapur Heritage Guide</h3>
+            <p class="tag">AI app · Python, Streamlit, Gemini API</p>
+            <p>An AI tour guide for Bhaktapur's heritage sites. Visitors can chat in any language, identify a temple from a photo, and talk to locals with a two-way Nepali translator. Answers come only from a sourced knowledge base, so the guide says "I don't know" instead of making things up.</p>
+            <div class="card-links">
+              <a href="https://guidetobhaktapur.streamlit.app/" target="_blank" class="card-link">🌐 Try it live</a>
+              <a href="https://github.com/Parasar12/bhaktapur-heritage-guide" target="_blank" class="card-link secondary">💻 View code</a>
+            </div>
+          </div>
+
+          <div class="card featured">
+            <h3>📊 HisabKitab</h3>
+            <p class="tag">ML app · Python, pandas, scikit-learn, Streamlit</p>
+            <p>A sales, expense and stock app for small shops in Nepal. It sorts expenses automatically with a machine learning model trained on English and Romanized Nepali (78% test accuracy), forecasts weekly sales around Dashain and Tihar, and warns when items run low or stop selling.</p>
+            <div class="card-links">
+              <a href="https://github.com/Parasar12/hisabkitab" target="_blank" class="card-link secondary">💻 View code</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Xtep Brand Website</h3>
+            <p class="tag">Web project</p>
+            <p>A website for Xtep, an international sportswear and clothing brand, presenting its clothing and footwear collections with a layout that works on phones, tablets and computers.</p>
+          </div>
+
+          <div class="card">
+            <h3>G.G. Suppliers Online Store</h3>
+            <p class="tag">Web project</p>
+            <p>An online store for a Kathmandu shop selling iPhone and AirPods cases, so customers can browse products and order online instead of only by phone or social media.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Let's Connect</h2>
+        <p>Have a project or an opportunity? I'd love to hear from you.</p>
+        <p>
+          <strong>Email:</strong> parasarneupane22@gmail.com<br>
+          <strong>Phone:</strong> +977-9843622201<br>
+          <strong>GitHub:</strong> <a href="https://github.com/Parasar12" target="_blank">github.com/Parasar12</a><br>
+          <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/parasarneupane" target="_blank">linkedin.com/in/parasarneupane</a>
+        </p>
+        <a href="mailto:parasarneupane22@gmail.com" class="button">Email Me</a>
+        <a href="tel:+9779843622201" class="button">Call Me</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Parasar Neupane · Made with HTML &amp; CSS</p>
+  </footer>
+
+</body>
+</html>
